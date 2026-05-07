@@ -1,0 +1,66 @@
+# Mini-système de gestion de projets
+Ce projet est une application web simple pour gérer des projets et leurs affectations d'utilisateurs, développée avec PHP, PDO et une architecture MVC.
+
+## Structure du projet
+**Le projet est organisé comme suit :**
+/gestion_projets
+├── /config
+│   └── database.php        # Connexion à la base de données via PDO
+├── model/
+│   ├── Projet.php          # Classe Projet (accès BDD via PDO)
+│   └── Utilisateurs.php    # Classe Utilisateur
+├── /controller
+│   ├── ProjetController.php    # Gère les actions liées aux projets
+│   └── UtilisateurController.php  # Gère les actions liées aux utilisateurs
+├── /view
+│   ├── projetsList.php    # Affichage des projets sous forme de tableau
+│   ├── projetAdd.php      # Formulaire d'ajout de projet
+│   └── affectation.php    # Formulaire pour assigner des utilisateurs aux projets
+├── index.php              # Point d’entrée et gestion du routing
+├── style.css             # Fichier CSS
+
+
+##  Rôle des composants
+
+### Modèles (Model)
+- `Projet.php` : Gère toutes les opérations avec la table `projets`
+- `Utilisateur.php` : Gère les opérations avec la table `utilisateurs`
+
+### Contrôleurs (Controller)
+- `ProjetController.php` : Traite l'ajout de nouveaux projets
+- `UtilisateurController.php` :Gère l'affectation utilisateur-projet
+
+### Vues (View)
+- `projetsList.php` : Affiche les projets sous forme de tableau
+- `projetAdd.php` : Formulaire d'ajout de projet
+- `affectation.php` : Interface d'affectation utilisateur
+
+### Autres fichiers
+- `database.php` : Configuration PDO pour MySQL
+- `index.php` : Route les requêtes vers les contrôleurs
+
+##  Installation et exécution
+
+### Prérequis
+- PHP 7.4+
+- MySQL 5.7+
+- Serveur XAMPP
+
+###  Configuration de la base de données
+```bash
+mysql -u root -p < gestion_projets.sql
+
+### Configuration de l'application
+
+Éditez config/database.php avec les identifiants :
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'gestion_projets');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+
+### Exécution
+Avec serveur intégré PHP :
+
+php -S localhost:8000 -t gestion_projets
+
+Puis visitez http://localhost:8000
